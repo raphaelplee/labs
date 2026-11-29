@@ -37,10 +37,11 @@ dashboard.raphaellee.eu {
 }
 
 raphaellee.my {
+  log
   redir /demo /demo/{?query}
   handle_path /demo/* {
     basic_auth {
-      demo {env.CADDY_DEMO_PASSWORD_HASH}
+      import demo-users
     }
     reverse_proxy demo:8000 {
       header_up -Authorization
