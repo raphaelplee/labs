@@ -16,7 +16,10 @@ Where things live — each fact is written once, in the file named here:
 - [`.github/workflows/`](.github/workflows/) — how a push reaches the server
 
 `raphaellee.my`, `raphaellee.eu` and their subdomains are redirects, except
-`raphaellee.my/demo/`, which serves a separately deployed demo behind basic auth; the
-[Caddyfile](compose/caddy/Caddyfile) is the only place they are defined.
+`raphaellee.my/demo/`, which serves a separately deployed demo behind basic auth, with an
+access log; the [Caddyfile](compose/caddy/Caddyfile) is the only place they are defined.
+The demo has one account per person in `compose/caddy/demo-users` on the server (git-ignored),
+one `username bcrypt-hash` line each, as in [`demo-users.example`](compose/caddy/demo-users.example);
+make hashes with `caddy hash-password` and reload Caddy after a change.
 
 Everything removed on 2026-10-25 is at tag `archive/pre-trim-2026-10-25`.

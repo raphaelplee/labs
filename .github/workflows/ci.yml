@@ -30,6 +30,7 @@ jobs:
         env:
           CADDY_DEMO_PASSWORD_HASH: $2a$14$uYajCQcMLwYwz3Wrry5WDeF3jZjfcwUmJER2NsdQXElN/tQ.UseOS
         run: >
+          cp compose/caddy/demo-users.example compose/caddy/demo-users &&
           docker compose -f compose/docker-compose.yml run --rm --no-deps -T caddy
           caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
