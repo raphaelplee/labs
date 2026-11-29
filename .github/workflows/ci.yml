@@ -95,6 +95,8 @@ jobs:
             set -e
             cd /opt/labs && git pull
             cd compose
+            docker compose run --rm --no-deps -T caddy \
+              caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
             docker compose pull transflow-core
             docker compose up -d
             docker compose up -d --wait --wait-timeout 180 transflow-core \
