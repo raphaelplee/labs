@@ -71,11 +71,9 @@ compose service, with a placeholder password hash, so a broken one fails before 
 pinned image production runs. labs creates the `labs_demo` network, so it deploys before the demo
 in raphaelplee/labs-private; the name is fixed, not `compose_*`, because that repo depends on it.
 The demo joins it as `external` and serves `demo:8000`; Caddy is the only labs service on it.
-Caddy strips `/demo`, sets `X-Forwarded-Prefix: /demo` and the signed-in user as `X-Remote-User`,
-replacing any client-sent values, and drops the `Authorization` header. A `deploy-production` concurrency
-group queues concurrent deploys instead of interleaving them. The remote script starts with
-`set -e`, so the first failing command fails the run — the action does not fail the step on a
-remote error by itself.
+A `deploy-production` concurrency group queues concurrent deploys instead of interleaving them.
+The remote script starts with `set -e`, so the first failing command fails the run — the action
+does not fail the step on a remote error by itself.
 
 **Poisoned offsets** — a consumer looping on one offset blocks its group until the topic is
 recreated:
