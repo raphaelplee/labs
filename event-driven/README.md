@@ -69,7 +69,7 @@ Its directory is mounted, not the file: `git pull` writes a changed file as a ne
 single-file bind mount never sees (moby/moby#15793). CI validates the `Caddyfile` through the
 compose service, with a placeholder password hash, so a broken one fails before the deploy on the
 pinned image production runs. labs creates the `labs_demo` network, so it deploys before the demo
-in raphaelplee/labs-private; the name is fixed, not `compose_*`, because that repo depends on it.
+in raphaelplee/legaltech; the name is fixed, not `compose_*`, because that repo depends on it.
 The demo joins it as `external` and serves `demo:8000`; Caddy is the only labs service on it.
 A `deploy-production` concurrency group queues concurrent deploys instead of interleaving them.
 The remote script starts with `set -e`, so the first failing command fails the run — the action
