@@ -84,9 +84,9 @@ docker exec compose-kafka-1 /opt/kafka/bin/kafka-topics.sh \
 docker compose restart kafka-init
 ```
 
-### Open items
+### Known limits
 
-- No Kafka DLQ — needs a `DefaultErrorHandler` with `DeadLetterPublishingRecoverer` and `*.dlq`
+- No Kafka DLQ: no `DefaultErrorHandler` with `DeadLetterPublishingRecoverer`, and no `*.dlq`
   topics in `kafka-init`.
 - The demo is unauthenticated; Keycloak was designed and never built ([DESIGN.md](DESIGN.md)).
 - The dashboard polls `/api/sagas` every 2 s instead of streaming.

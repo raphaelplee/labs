@@ -12,7 +12,7 @@ Where things live — each fact is written once, in the file named here:
 
 - [`compose/`](compose/) — the stack that runs: Caddy routes, services, `.env.example`
 - [`event-driven/`](event-driven/) — the service: source, migrations,
-  [design record](event-driven/DESIGN.md), [ops notes and open items](event-driven/README.md#ops-notes)
+  [design record](event-driven/DESIGN.md), [ops notes and known limits](event-driven/README.md#ops-notes)
 - [`.github/workflows/`](.github/workflows/) — how a push reaches the server
 
 `raphaellee.my`, `raphaellee.eu` and their subdomains are redirects, except
