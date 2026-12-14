@@ -1,11 +1,9 @@
 # DESIGN.md — Transflow Dashboard
 
 Design system of record for the `event-driven` dashboard (`src/main/resources/static/index.html`).
-Started during `/plan-design-review` on 2026-05-18, alongside the Weekend 3 Keycloak auth spec.
 
-**Verified against `index.html` on 2026-08-24.** Sections up to and including
-*What Already Exists* describe the page as it ships. The Keycloak auth design was
-never implemented and is kept, clearly marked, under *Deferred Design* at the end.
+Sections up to and including *What Already Exists* describe the page. *Deferred Design* at the
+end holds a Keycloak auth design that the page does not implement.
 
 ---
 
@@ -17,8 +15,6 @@ Guiding principle: calm surface hierarchy, dense but readable, utility language,
 ---
 
 ## Color Token System
-
-Introduced as CSS custom properties during the step-by-step UI redesign (`54d000f`). All hardcoded hex values replaced with these variables.
 
 ```css
 :root {
@@ -63,13 +59,13 @@ Introduced as CSS custom properties during the step-by-step UI redesign (`54d000
 
 **Rule:** No new color values may be introduced without adding them here first. Hardcoded hex is blocked. Alpha variants of existing tokens (e.g., `#1f6feb11`) count as new values and must be added here as named tokens.
 
-The one hardcoded value left in `index.html` is `#fff` on the active and done step badges (`.step-num.active`, `.step-num.done`) — white-on-accent label text, not a palette entry.
+The one hardcoded value in `index.html` is `#fff` on the active and done step badges (`.step-num.active`, `.step-num.done`) — white-on-accent label text, not a palette entry.
 
 ---
 
 ## Spacing & Sizing
 
-All values derived from `index.html` CSS. No spacing tokens exist yet — these are literals. Any future additions should follow this scale rather than introducing arbitrary values.
+All values derived from `index.html` CSS. They are literals, not tokens. New spacing follows this scale rather than introducing arbitrary values.
 
 ### Spacing Scale
 
@@ -156,15 +152,15 @@ Intent: communicates an in-progress async state without jarring motion. The 50% 
 **Rule:** New UI elements must use an existing pattern or add a new row to this table.
 
 Feedback is delivered through the per-step `.hint` elements (`setHint()`), not toasts —
-the page has no toast or banner component. See *Deferred Design* for the toast/401-banner
-design that was specified but never built.
+the page has no toast or banner component. See *Deferred Design* for the unbuilt toast/401-banner
+design.
 
 ---
 
 ## What Already Exists
 
-- `index.html` color system: all values now in CSS custom properties (see Token System above).
-- GitHub-dark theme: established and consistent throughout.
+- `index.html` color system: all values in CSS custom properties (see Color Token System above).
+- GitHub-dark theme throughout.
 - `pollSagas()` — polls `/api/sagas` every 2s; on failure flips the nav status dot red.
 - `renderSagas()` — rebuilds the saga list via DOM APIs (no `innerHTML`).
 - `setBtnLoading(btn, on)` — reusable loading state for any button.
@@ -174,18 +170,14 @@ design that was specified but never built.
 
 ---
 
-## Deferred Design — Keycloak OAuth2 + Toasts (Weekend 3, not implemented)
+## Deferred Design — Keycloak OAuth2 + Toasts
 
-Specified on 2026-05-18 (spec archived at tag `archive/pre-trim-2026-10-25`, path
-`docs/superpowers/specs/2026-05-18-weekend-3-design.md`),
-never built. Verified on 2026-08-24: no `spring-boot-starter-oauth2-client` in
-`event-driven/pom.xml`, no `keycloak` service in `compose/docker-compose.yml`, no
-`auth.` host in `compose/caddy/Caddyfile`, and no `/api/me`, sign-out, toast or 401-banner
-markup in `index.html`. **The live demo is unauthenticated** — anyone can POST to the
-saga endpoints; only the Temporal and Kafka UIs are protected, by Caddy `basic_auth`.
+The full spec is at tag `archive/pre-trim-2026-10-25`, path
+`docs/superpowers/specs/2026-05-18-weekend-3-design.md`. **The live demo is unauthenticated** —
+anyone can POST to the saga endpoints; only the Temporal and Kafka UIs are protected, by Caddy
+`basic_auth`.
 
-The design below is kept as the decision record for if and when auth is picked up.
-Nothing in it describes shipped behaviour.
+The design below is the decision record if auth is added. Nothing in it describes the page.
 
 ### Auth Strategy
 
@@ -266,9 +258,9 @@ Add one sentence to the blurb:
 
 Note: The auth mode is `spring-boot-starter-oauth2-client` with browser session cookies — NOT an OAuth2 Resource Server (which would accept bearer tokens from external clients). These are different Spring Security patterns.
 
-### Toasts (also unbuilt)
+### Toasts
 
-The same spec added toast notifications: 280px fixed bottom-right, 4px left border,
+The same spec specifies toast notifications: 280px fixed bottom-right, 4px left border,
 accent colour per event type, dismiss X with a 44×44px touch target and
 `aria-label="Dismiss notification"`, `role="status"`; plus a full-width 401 banner
 between nav and panels with `role="alert" aria-live="assertive"`. The shipped page
@@ -280,13 +272,13 @@ uses the per-step `.hint` line instead.
 
 Deferred deliberately; each is a decision, not an oversight.
 
-| Item | Status | Rationale |
-|---|---|---|
-| Authentication on the demo | Not built | The saga endpoints are public. Accepted for a portfolio demo; the Keycloak design above is the plan of record if that changes. |
-| Mobile responsive layout | Not built | Desktop-first by design — the audience opens this on a laptop. The 320px trigger panel and `calc(100vh - 105px)` grid assume a wide viewport. |
-| Toast / banner notification system | Not built | Per-step `.hint` text covers every current feedback case with less machinery. |
-| Spacing tokens | Not built | The scale above is documented but still expressed as CSS literals. Tokenise only if a second surface needs it (YAGNI). |
-| HTMX / SSE rewrite | Not built | The page polls `/api/sagas` every 2s. Server-Sent Events would remove the poll. |
+| Item | Rationale |
+|---|---|
+| No authentication on the demo | The saga endpoints are public. Accepted for a portfolio demo; the Keycloak design above is the plan of record if that changes. |
+| No mobile responsive layout | Desktop-first by design — the audience opens this on a laptop. The 320px trigger panel and `calc(100vh - 105px)` grid assume a wide viewport. |
+| No toast / banner notification system | Per-step `.hint` text covers every current feedback case with less machinery. |
+| No spacing tokens | The scale above is expressed as CSS literals. Tokenise only if a second surface needs it (YAGNI). |
+| Polling, not HTMX / SSE | The page polls `/api/sagas` every 2s. Server-Sent Events would remove the poll. |
 
 ---
 
@@ -299,8 +291,7 @@ Deferred deliberately; each is a decision, not an oversight.
   SQL visibility, mirroring `compose/` rather than Elasticsearch.
 - **`application-test.yml` has to stay a profile file.** A test `application.yml` at the same
   classpath path replaces the main configuration wholesale instead of merging, which silently
-  drops the Kafka serializers, offset reset and schema settings. It broke the saga→fulfillment
-  flow once already.
+  drops the Kafka serializers, offset reset and schema settings.
 - **`max.poll.interval.ms: 60000` is coupled to the 35 s sleep in `FulfillmentConsumer`.** Lower
   one without the other and the consumer is evicted mid-poll; raise the sleep past the interval
   and the same thing happens.
